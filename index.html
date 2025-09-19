@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Project Voting</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+body { background:#0d0d0f; color:#eaeaea; scroll-behavior:smooth; }
+
+header { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background:#1a1a1d; box-shadow:0 2px 15px rgba(0,0,0,0.4); position:sticky; top:0; z-index:100; }
+header h1 { font-weight:800; font-size:1.8rem; color:#fff; }
+nav a { margin-left:20px; text-decoration:none; color:#eaeaea; font-weight:600; transition:0.3s; font-size:0.95rem; }
+nav a:hover { color:#4da6ff; }
+
+section { padding:80px 20px; display:flex; flex-wrap:wrap; justify-content:center; gap:30px; }
+.project { max-width:420px; text-align:center; background:linear-gradient(145deg,#1a1a1d,#111); border-radius:25px; padding:30px; box-shadow:0 20px 35px rgba(0,0,0,0.6); transition: transform 0.5s ease, box-shadow 0.5s ease, opacity 0.5s ease; opacity:0; }
+.project.show { opacity:1; }
+.project:hover { transform:scale(1.05); box-shadow:0 30px 50px rgba(0,0,0,0.8); }
+.project img { width:100%; border-radius:20px; margin-bottom:20px; transition:transform 0.5s ease,filter 0.5s ease; }
+.project img:hover { transform:scale(1.05); filter:brightness(1.15); }
+.project h2 { font-size:1.5rem; margin-bottom:15px; color:#4da6ff; }
+.project p { font-size:1rem; line-height:1.6; margin-bottom:20px; color:#ccc; }
+
+.vote-btn { padding:14px 30px; background:#4da6ff; color:#fff; border:none; border-radius:15px; cursor:pointer; font-weight:700; font-size:1rem; transition:all 0.3s ease; box-shadow:0 8px 20px rgba(0,0,0,0.6); }
+.vote-btn:hover { background:#1e90ff; transform:scale(1.05); box-shadow:0 12px 25px rgba(0,0,0,0.8); }
+.vote-btn:disabled { background:#444; cursor:not-allowed; transform:none; box-shadow:none; }
+
+.vote-count { margin-top:15px; font-weight:600; color:#ffdf6c; }
+
+footer { padding:40px 20px; text-align:center; background:#111; color:#aaa; font-size:0.9rem; }
+
+@media(max-width:768px){ section{flex-direction:column;padding:50px 10px;} header{flex-direction:column;gap:15px;} }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Math Projects</h1>
+<nav>
+<a href="#photography">Photography</a>
+<a href="#medieval">Medieval</a>
+<a href="#modern">Modern World</a>
+<a href="#vedic">Vedic</a>
+<a href="#rockets">Rockets</a>
+</nav>
+</header>
+
+<section id="photography">
+<div class="project">
+<img src="photography.jpg" alt="Math in Photography">
+<h2>📸 Math in Photography</h2>
+<p>Learn about exposure triangle, take a snap, and play fun games related to RGB and pixels. Group members: Nishanth, Yajat, and Lakshay.</p>
+<button class="vote-btn" data-project="photography">Vote for this Project</button>
+<p class="vote-count" id="photography-count">Votes: 0</p>
+</div>
+</section>
+
+<section id="medieval">
+<div class="project">
+<img src="medieval.jpg" alt="Math in Medieval Age">
+<h2>🏰 Math in Medieval Age</h2>
+<p>Explore how math was used before modern formulas and architecture. See a detailed model of a medieval village.</p>
+<button class="vote-btn" data-project="medieval">Vote for this Project</button>
+<p class="vote-count" id="medieval-count">Votes: 0</p>
+</div>
+</section>
+
+<section id="modern">
+<div class="project">
+<img src="modern.jpg" alt="Math in the Modern World">
+<h2>🌍 Math in the Modern World</h2>
+<p>Discover how math powers everything today — from online payments and GPS satellites to search engines and AI. See how numbers shape our daily life.</p>
+<button class="vote-btn" data-project="modern">Vote for this Project</button>
+<p class="vote-count" id="modern-count">Votes: 0</p>
+</div>
+</section>
+
+<section id="vedic">
+<div class="project">
+<img src="vedic.jpg" alt="Math in Vedic Age">
+<h2>📜 Math in Vedic Age</h2>
+<p>Discover how people 2000-3000 years ago used math daily. See how ancient Vedic scholars derived formulas we still use today.</p>
+<button class="vote-btn" data-project="vedic">Vote for this Project</button>
+<p class="vote-count" id="vedic-count">Votes: 0</p>
+</div>
+</section>
+
+<section id="rockets">
+<div class="project">
+<img src="rockets.jpg" alt="Math in Rockets">
+<h2>🚀 Math in Rockets</h2>
+<p>Explore how calculus is used to launch rockets to the Moon, Mars, and beyond. Learn who invented calculus and its role in rocketry.</p>
+<button class="vote-btn" data-project="rockets">Vote for this Project</button>
+<p class="vote-count" id="rockets-count">Votes: 0</p>
+</div>
+</section>
+
+<footer>
+<p>Vote for your favorite math project using the buttons above!</p>
+<p>&copy; 2025 Math Projects. All rights reserved.</p>
+</footer>
+
+<script>
+// Scroll fade-up animation
+const projects = document.querySelectorAll('.project');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){ entry.target.classList.add('show'); }
+  });
+}, { threshold: 0.2 });
+
+projects.forEach(p => observer.observe(p));
+
+// Voting system - one total vote per person
+const voteButtons = document.querySelectorAll('.vote-btn');
+const votes = {
+  photography: 0,
+  medieval: 0,
+  modern: 0,
+  vedic: 0,
+  rockets: 0
+};
+
+// Load stored votes and chosen project from localStorage
+if(localStorage.getItem("votes")) {
+  Object.assign(votes, JSON.parse(localStorage.getItem("votes")));
+  for (let project in votes) {
+    document.getElementById(`${project}-count`).textContent = `Votes: ${votes[project]}`;
+  }
+}
+let chosenProject = localStorage.getItem("chosenProject") || null;
+
+// If already voted, disable all buttons
+if(chosenProject) {
+  voteButtons.forEach(btn => btn.disabled = true);
+}
+
+voteButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    if(chosenProject) {
+      alert("❌ You have already voted!");
+      return;
+    }
+    const project = button.getAttribute('data-project');
+    votes[project]++;
+    document.getElementById(`${project}-count`).textContent = `Votes: ${votes[project]}`;
+
+    // Save votes + mark chosen project
+    localStorage.setItem("votes", JSON.stringify(votes));
+    localStorage.setItem("chosenProject", project);
+
+    // Disable all buttons
+    voteButtons.forEach(btn => btn.disabled = true);
+
+    alert(`✅ Thanks for voting for "${project.charAt(0).toUpperCase() + project.slice(1)}"!`);
+  });
+});
+</script>
+
+</body>
+</html>
